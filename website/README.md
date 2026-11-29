@@ -29,6 +29,50 @@ website/
    - Tiles with no photo show a placeholder.
 4. **About**: rewrite the paragraphs and highlights in Bisma's own words.
 
+## Service and package photos
+
+The photos on the service cards, package cards and bridal banner are in `assets/img/photos/`. Each photo comes in two sizes:
+
+- `name-640.webp` is the smaller version, used on phones.
+- `name-1200.webp` is the larger version, used on bigger screens.
+
+Both are cropped to 3:2, which is landscape, for example 1200 × 800.
+
+In `js/content.js`, each service or package refers to its photo by base name, with a short description:
+
+```js
+image: { file: "signature-bride-red-lehenga-bridal-makeup", alt: "Bride in a red embroidered lehenga with gold jewellery and bridal makeup" },
+```
+
+**To replace a photo with one of Bisma's own:**
+1. Crop it to 3:2 landscape.
+2. Save it as two WebP files, `name-640.webp` and `name-1200.webp`, using any free converter such as squoosh.app.
+3. Update `file` and `alt` in `js/content.js`. Use descriptive, hyphenated file names, because Google reads them.
+
+To remove a photo, delete the `image:` line. The card then shows no photo.
+
+**About the current photos:**
+- They are free-licence stock photos from Unsplash. The Unsplash licence allows commercial use with no credit required.
+- That licence doesn't allow suggesting that the people pictured endorse the salon.
+- They show the kind of service offered and are **not** Bisma's own work, so keep them out of the Portfolio section.
+- Original photos of real clients are better for trust and rank better in Google image search, so replace these with Bisma's own photos over time.
+
+| File | Unsplash photo ID |
+|---|---|
+| bridal-banner-red-dupatta-gold-jewellery | photo-1617633150878-7df1d12a9a57 |
+| hair-styling-soft-curls-salon | photo-1629397685944-7073f5589754 |
+| makeup-artist-applying-eye-makeup | photo-1638628064365-f08ad0ec8245 |
+| bridal-makeup-gold-jewellery-bride | photo-1736849544435-62169987e56c |
+| facial-treatment-face-mask | photo-1570172619644-dfd03ed5d881 |
+| manicure-nail-salon | photo-1632345031435-8727f6897d53 |
+| lash-extensions-beauty-artist | photo-1718720410649-7524fcb0f0a5 |
+| glow-up-skincare-facial | photo-1552693673-1bf958298935 |
+| pamper-day-relaxing-facial-massage | photo-1741934023052-26baf5535088 |
+| party-makeup-glam-lipstick | photo-1487412947147-5cebf100ffc2 |
+| engagement-nikkah-soft-glam-makeup | photo-1747847471528-7b95ea7a4c39 |
+| signature-bride-red-lehenga-bridal-makeup | photo-1760613129846-357d4b4ac931 |
+| bridal-trio-traditional-bridal-look | photo-1721324807083-e9ddaa99310e |
+
 ## How booking works today
 
 1. The visitor picks a service or package, a date and a time, and presses **Send booking on WhatsApp**.

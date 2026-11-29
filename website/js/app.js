@@ -19,6 +19,19 @@
     });
   }
   function icon(name) { return '<svg aria-hidden="true"><use href="#i-' + name + '"/></svg>'; }
+
+  /* Responsive photo: assets/img/photos/<file>-640.webp and -1200.webp (3:2) */
+  var PHOTO_DIR = "assets/img/photos/";
+  function photoAttrs(img, sizes) {
+    var base = PHOTO_DIR + img.file;
+    return 'src="' + base + '-1200.webp" srcset="' + base + '-640.webp 640w, ' + base + '-1200.webp 1200w" sizes="' + sizes +
+      '" width="1200" height="800" alt="' + esc(img.alt) + '" loading="lazy" decoding="async"';
+  }
+  function photo(img, sizes) {
+    if (!img || !img.file) return "";
+    return '<div class="card-media"><img ' + photoAttrs(img, sizes) + '></div>';
+  }
+  var CARD_SIZES = "(max-width: 640px) 92vw, (max-width: 1000px) 46vw, 370px";
   var CATEGORY_LABEL = { everyday: "Everyday", party: "Party", bridal: "Bridal" };
 
   /* Every bookable thing, keyed by the value used in the booking form's <select> */
@@ -34,7 +47,8 @@
           '<span class="name">' + esc(item.name) + '</span><span class="dots"></span>' +
           '<span class="price">' + esc(api.formatPrice(item.price)) + '</span></button></li>';
       }).join("");
-      return '<article class="service-card reveal">' +
+      return '<article class="service-card reveal' + (s.image ? " has-media" : "") + '">' +
+        photo(s.image, CARD_SIZES) +
         '<div class="service-icon">' + icon(s.icon) + '</div>' +
         '<h3>' + esc(s.title) + '</h3><p>' + esc(s.blurb) + '</p>' +
         '<ul class="menu">' + rows + '</ul></article>';
@@ -46,8 +60,9 @@
       var key = "pkg:" + p.id;
       catalogue[key] = { type: "package", id: p.id, name: p.name + " package", category: CATEGORY_LABEL[p.category] || p.category, price: p.price };
       var isPrice = p.price !== null && p.price !== undefined;
-      return '<article class="package reveal' + (p.featured ? " featured" : "") + '" data-category="' + esc(p.category) + '">' +
+      return '<article class="package reveal' + (p.featured ? " featured" : "") + (p.image ? " has-media" : "") + '" data-category="' + esc(p.category) + '">' +
         (p.featured ? '<span class="badge">Signature</span>' : "") +
+        photo(p.image, CARD_SIZES) +
         '<span class="package-cat">' + esc(CATEGORY_LABEL[p.category] || p.category) + '</span>' +
         '<h3>' + esc(p.name) + '</h3>' +
         '<p class="package-summary">' + esc(p.summary) + '</p>' +
@@ -73,6 +88,13 @@
       more.hidden = false;
       $("a", more).href = config.instagram;
     }
+  }
+
+  function renderBridalBanner(img) {
+    if (!img || !img.file) return;
+    var band = $(".bridal-band");
+    band.insertAdjacentHTML("afterbegin", '<img class="band-img" ' + photoAttrs(img, "100vw") + '>');
+    band.classList.add("has-media");
   }
 
   function renderAbout(about) {
@@ -114,14 +136,26 @@
   }
 
   /* Search engines: describe the business (filled from config.js) */
-  function addStructuredData() {
+  function addStructuredData(content) {
+    function abs(path) { return new URL(path, location.href).href; }
     var data = {
       "@context": "https://schema.org", "@type": "BeautySalon",
       name: config.name, description: config.tagline, url: location.origin + location.pathname,
-      image: new URL("assets/img/og-image.jpg", location.href).href,
+      image: [abs("assets/img/og-image.jpg")].concat(content.packages.filter(function (p) { return p.image; })
+        .map(function (p) { return abs(PHOTO_DIR + p.image.file + "-1200.webp"); })),
       telephone: config.phoneDisplay, address: config.address, priceRange: config.currency,
       openingHours: config.hours.map(function (h) { return h.days + " " + h.time; }),
-      sameAs: [config.instagram, config.facebook, config.tiktok].filter(Boolean)
+      sameAs: [config.instagram, config.facebook, config.tiktok].filter(Boolean),
+      hasOfferCatalog: {
+        "@type": "OfferCatalog", name: "Beauty packages",
+        itemListElement: content.packages.map(function (p) {
+          var offer = { "@type": "Offer", name: p.name, description: p.summary,
+                        itemOffered: { "@type": "Service", name: p.name + " package", description: p.includes.join(", ") } };
+          if (p.price !== null && p.price !== undefined) { offer.price = p.price; offer.priceCurrency = config.currencyCode || "PKR"; }
+          if (p.image) offer.image = abs(PHOTO_DIR + p.image.file + "-1200.webp");
+          return offer;
+        })
+      }
     };
     var s = document.createElement("script");
     s.type = "application/ld+json";
@@ -355,11 +389,12 @@
   api.getContent().then(function (content) {
     renderServices(content.services);
     renderPackages(content.packages);
+    renderBridalBanner(content.bridalBanner);
     renderGallery(content.gallery);
     renderAbout(content.about);
     renderContact();
     fillBookingOptions(content);
-    addStructuredData();
+    addStructuredData(content);
     observe();
   });
 })();

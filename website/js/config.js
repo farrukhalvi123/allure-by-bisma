@@ -16,7 +16,7 @@ window.ALLURE_CONFIG = {
   whatsappNumber: "",
 
   phoneDisplay: "+92 300 0000000",                    // TODO: number as shown on the page
-  email: "arfayousafzai040@gmail.com",                                           // TODO: optional, e.g. "hello@allurebybisma.com"
+  email: "",                                           // TODO: optional, e.g. "hello@allurebybisma.com"
   address: "Salon address, Street, City",              // TODO
   mapEmbedUrl: "",                                     // TODO: optional Google Maps "Embed a map" src URL
   mapLinkUrl: "",                                      // TODO: optional Google Maps share link
@@ -26,6 +26,7 @@ window.ALLURE_CONFIG = {
   tiktok: "",                                          // TODO: full URL (optional)
 
   currency: "Rs.",                                     // shown before every price
+  currencyCode: "PKR",                                 // ISO code, used for Google search data
   hours: [                                             // TODO: opening hours
     { days: "Monday – Saturday", time: "11:00 AM – 8:00 PM" },
     { days: "Sunday",            time: "By appointment" }

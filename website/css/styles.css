@@ -254,6 +254,25 @@ h2 { font: 600 clamp(28px, 4vw, 42px)/1.15 var(--font-display); letter-spacing: 
 @media (max-width: 640px)  { .packages-grid { grid-template-columns: 1fr; gap: 28px; } }
 @media (max-width: 420px)  { .tabs { gap: 6px; } .tabs button { padding: 0 13px; letter-spacing: .1em; } }
 
+/* ---------- Card photos (services & packages) ---------- */
+.card-media {
+  position: relative; aspect-ratio: 3 / 2; max-width: none; overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0; background: var(--surface-2);
+}
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .4s; filter: saturate(.92); }
+.card-media::after {   /* fades the photo into the card so the gold text below sits on dark */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11,10,9,0) 45%, rgba(23,19,15,.55) 78%, var(--surface) 100%);
+}
+.service-card:hover .card-media img, .package:hover .card-media img { transform: scale(1.05); filter: saturate(1); }
+.service-card.has-media { padding-top: 0; overflow: hidden; }
+.service-card.has-media .card-media { margin: 0 -26px; }
+.service-card.has-media .service-icon { position: relative; z-index: 1; margin-top: -27px; background: var(--surface); }
+.package.has-media { padding-top: 0; }
+.package.has-media .card-media { margin: 0 -28px 8px; }
+.package.featured.has-media .card-media::after { background: linear-gradient(180deg, rgba(11,10,9,0) 45%, rgba(30,24,19,.55) 78%, var(--surface-2) 100%); }
+.package .badge { z-index: 2; }
+
 /* ---------- Bridal band ---------- */
 .bridal-band {
   position: relative; padding: 110px 0; text-align: center; overflow: hidden;
@@ -266,7 +285,17 @@ h2 { font: 600 clamp(28px, 4vw, 42px)/1.15 var(--font-display); letter-spacing: 
   content: ""; position: absolute; inset: 0; opacity: .07; pointer-events: none;
   background: url("../assets/img/emblem-560.webp") center / 420px no-repeat;
 }
-.bridal-inner { position: relative; max-width: 680px; }
+.bridal-inner { position: relative; z-index: 2; max-width: 680px; }
+.bridal-band .band-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 30%; z-index: 0; }
+.bridal-band.has-media { padding: 150px 0; }
+.bridal-band.has-media::before {   /* dark veil over the photo keeps the text readable */
+  opacity: 1; z-index: 1;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 50%, rgba(12,9,8,.82) 0%, rgba(12,9,8,.6) 60%, rgba(12,9,8,.35) 100%),
+    linear-gradient(180deg, rgba(12,9,8,.6), rgba(12,9,8,.2) 40%, rgba(12,9,8,.65));
+}
+.bridal-band.has-media .bridal-inner p:not(.script-eyebrow) { color: #e4d8c6; }
+@media (max-width: 640px) { .bridal-band.has-media { padding: 110px 0; } }
 .bridal-inner p:not(.script-eyebrow) { color: var(--muted); margin: 18px auto 32px; font-weight: 300; font-size: 17px; }
 
 /* ---------- Portfolio ---------- */
