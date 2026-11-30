@@ -10,12 +10,10 @@ window.ALLURE_CONFIG = {
   tagline: "Hair · Makeup · Bridal · Skin · Nails",
 
   /* WhatsApp number in international format, digits only — no +, spaces or leading 0.
-     Example for a Pakistani mobile 0300 1234567  ->  "923001234567"
-     TODO: add the salon's WhatsApp number. While it is empty, booking still works:
-     WhatsApp opens and asks the visitor which chat to send the message to. */
-  whatsappNumber: "",
+     Example for a Pakistani mobile 0300 1234567  ->  "923001234567" */
+  whatsappNumber: "923185198591",
 
-  phoneDisplay: "+92 300 0000000",                    // TODO: number as shown on the page
+  phoneDisplay: "+92 318 5198591",
   email: "",                                           // TODO: optional, e.g. "hello@allurebybisma.com"
   address: "Salon address, Street, City",              // TODO
   mapEmbedUrl: "",                                     // TODO: optional Google Maps "Embed a map" src URL

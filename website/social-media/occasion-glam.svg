@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <linearGradient id="photoFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="55%" stop-color="#0b0a09" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0b0a09" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#ffe3d6"/>
+      <stop offset="55%" stop-color="#eab4a2"/>
+      <stop offset="100%" stop-color="#c8836f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="#0b0a09"/>
+  <image href="../assets/img/photos/party-makeup-glam-lipstick-1200.webp" x="0" y="0" width="1080" height="900" preserveAspectRatio="xMidYMid slice"/>
+  <rect x="0" y="0" width="1080" height="900" fill="url(#photoFade)"/>
+  <rect x="52" y="52" width="338" height="106" rx="14" fill="#0b0a09" fill-opacity=".78" stroke="#eab4a2" stroke-opacity=".55"/>
+  <image href="../assets/img/emblem-160.png" x="68" y="62" width="84" height="84" preserveAspectRatio="xMidYMid meet"/>
+  <text x="164" y="113" fill="#e6c98c" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="48">Allure</text>
+  <text x="169" y="139" fill="#eab4a2" font-family="Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="5">BY BISMA</text>
+  <path d="M92 957H394M686 957H988" stroke="#eab4a2" stroke-opacity=".7"/>
+  <path d="m532 950 7 7-7 7-7-7z" fill="#eab4a2"/>
+  <text x="540" y="927" text-anchor="middle" fill="#eab4a2" font-family="Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="6">MAKEUP • HAIR • LASHES</text>
+  <text x="540" y="1040" text-anchor="middle" fill="#efe6d8" font-family="Georgia, 'Times New Roman', serif" font-size="76">Your night,</text>
+  <text x="540" y="1118" text-anchor="middle" fill="#eab4a2" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="76">your glow.</text>
+  <text x="540" y="1164" text-anchor="middle" fill="#c8bba8" font-family="Arial, sans-serif" font-size="23">Occasion glam, made to feel like you.</text>
+  <rect x="338" y="1196" width="404" height="62" rx="31" fill="#eab4a2"/>
+  <text x="540" y="1235" text-anchor="middle" fill="#27130f" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.7">BOOK YOUR OCCASION GLAM</text>
+  <text x="540" y="1304" text-anchor="middle" fill="#a99b87" font-family="Arial, sans-serif" font-size="16" letter-spacing=".5">allure-by-bisma.farukhalvi1988.workers.dev</text>
+  <rect x="28" y="28" width="1024" height="1294" rx="24" fill="none" stroke="#eab4a2" stroke-opacity=".7" stroke-width="1.5"/>
+</svg>
