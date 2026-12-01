@@ -28,12 +28,12 @@ window.ALLURE_CONTENT = {
       image: { file: "hair-styling-soft-curls-salon", alt: "Hairstylist creating soft curls with a curling iron in a salon" },
       blurb: "Cuts, colour and styling that suit your face and your life.",
       items: [
-        { name: "Haircut & blow-dry",          price: 2500 },
-        { name: "Blow-dry / curls / waves",    price: 1800 },
-        { name: "Global colour",               price: 7000 },
-        { name: "Highlights / balayage",       price: 12000 },
+        { name: "Haircut & blow-dry",          price: 2000 },
+        { name: "Blow-dry / curls / waves",    price: 1500 },
+        { name: "Global colour",               price: 5000(AtL) },
+        { name: "Highlights / balayage",       price: 15000 },
         { name: "Keratin / protein treatment", price: 15000 },
-        { name: "Party updo",                  price: 3500 }
+        { name: "Party Hairdo",                price: 2500 }
       ]
     },
     {
@@ -41,11 +41,11 @@ window.ALLURE_CONTENT = {
       image: { file: "makeup-artist-applying-eye-makeup", alt: "Makeup artist applying eye makeup to a client wearing traditional jewellery" },
       blurb: "From a soft day look to full evening glam.",
       items: [
-        { name: "Soft / natural makeup", price: 5000 },
-        { name: "Party makeup",          price: 8000 },
+        { name: "Signature makeup", price: 5000 },
+        { name: "Party makeup",          price: 3000 },
         { name: "Engagement / Nikkah makeup", price: 18000 },
-        { name: "Eye makeup only",       price: 3000 },
-        { name: "Saree / dupatta draping", price: 1500 }
+        // { name: "Eye makeup only",       price: 3000 },
+        { name: "Saree / dupatta draping", price: 1000 }
       ]
     },
     {
@@ -53,10 +53,11 @@ window.ALLURE_CONTENT = {
       image: { file: "bridal-makeup-gold-jewellery-bride", alt: "Smiling bride with bridal makeup and gold kundan jewellery" },
       blurb: "Your day, your look — planned with you, perfected on the day.",
       items: [
-        { name: "Bridal makeup & hairstyling", price: 45000 },
-        { name: "Bridal trial session",        price: 10000 },
-        { name: "Pre-bridal skin course",      price: 20000 },
-        { name: "Bridesmaid / family makeup",  price: 8000 }
+        { name: "Bridal makeup & hairstyling", price: 35000 },
+         { name: "Hair Protien ",        price: 10000 },
+         { name: "One-tone Die",      price: 10000 },
+        { name: "Bridesmaid / family makeup",  price: 8000 },
+        { name: "Brow shaping & tint", price: 1500 }
       ]
     },
     {
@@ -66,7 +67,7 @@ window.ALLURE_CONTENT = {
       items: [
         { name: "Deep-cleansing facial", price: 4500 },
         { name: "Whitening / glow facial", price: 6000 },
-        { name: "Hydra facial",          price: 8000 },
+        // { name: "Hydra facial",          price: 8000 },
         { name: "Full-body waxing",      price: 5000 },
         { name: "Threading (brows & face)", price: 600 }
       ]
@@ -76,24 +77,24 @@ window.ALLURE_CONTENT = {
       image: { file: "manicure-nail-salon", alt: "Nail technician giving a manicure at a nail salon" },
       blurb: "Neat, long-lasting nails, hands and feet.",
       items: [
-        { name: "Manicure",          price: 2000 },
-        { name: "Pedicure",          price: 2500 },
+        { name: "Signature Mani/Pedi",          price: 5000 },
+        { name: "Basic Mani/Pedi",          price: 2500 },
         { name: "Gel polish",        price: 2500 },
-        { name: "Acrylic extensions", price: 6000 },
-        { name: "Nail art (per set)", price: 1500 }
+        // { name: "Acrylic extensions", price: 6000 },
+        // { name: "Nail art (per set)", price: 1500 }
       ]
     },
-    {
-      id: "lashes", icon: "lashes", title: "Brows & Lashes",
-      image: { file: "lash-extensions-beauty-artist", alt: "Beauty artist applying eyelash extensions to a client" },
-      blurb: "Frame your eyes with shape and definition.",
-      items: [
-        { name: "Brow shaping & tint", price: 1500 },
-        { name: "Lash lift & tint",    price: 4500 },
-        { name: "Lash extensions",     price: 7000 },
-        { name: "Strip lashes (applied)", price: 1000 }
-      ]
-    }
+    // {
+    //   id: "lashes", icon: "lashes", title: "Brows & Lashes",
+    //   image: { file: "lash-extensions-beauty-artist", alt: "Beauty artist applying eyelash extensions to a client" },
+    //   blurb: "Frame your eyes with shape and definition.",
+    //   items: [
+    //     { name: "Brow shaping & tint", price: 1500 },
+    //     // { name: "Lash lift & tint",    price: 4500 },
+    //     // { name: "Lash extensions",     price: 7000 },
+    //     { name: "Strip lashes (applied)", price: 1000 }
+    //   ]
+    // }
   ],
 
   /* ---- Packages (category: everyday | party | bridal) ---- */
@@ -106,29 +107,29 @@ window.ALLURE_CONTENT = {
       includes: ["Deep-cleansing facial", "Manicure", "Threading", "Blow-dry"]
     },
     {
-      id: "pamper-day", category: "everyday", name: "Pamper Day",
+      id: "signature-transformation", category: "everyday", name: "Signature Transformation",
       price: 12000, duration: "3½ hours",
-      image: { file: "pamper-day-relaxing-facial-massage", alt: "Woman enjoying a relaxing facial massage" },
+      image: { file: "signature-transformation-relaxing-facial-massage", alt: "Woman enjoying a relaxing facial massage" },
       summary: "An unhurried afternoon of complete care.",
       includes: ["Glow facial", "Manicure & pedicure", "Hair protein treatment", "Threading"]
     },
     {
       id: "party-ready", category: "party", name: "Party Ready",
-      price: 10000, duration: "1½ hours",
+      price: 5000, duration: "1½ hours",
       image: { file: "party-makeup-glam-lipstick", alt: "Makeup artist applying lipstick for a glamorous party look" },
       summary: "Camera-ready glam for any evening out.",
       includes: ["Party makeup", "Hairstyling", "Strip lashes", "Dupatta setting"]
     },
     {
       id: "engagement-glam", category: "party", name: "Engagement Glam",
-      price: 25000, duration: "3 hours", featured: true,
+      price: 20000, duration: "3 hours", featured: true,
       image: { file: "engagement-nikkah-soft-glam-makeup", alt: "Bride with soft glam makeup, gold jewellery and an embroidered dupatta" },
       summary: "Soft, luminous makeup for your engagement or Nikkah.",
-      includes: ["Engagement makeup", "Hairstyling", "Lashes", "Dupatta setting", "Touch-up kit"]
+      includes: ["Engagement makeup", "Hairstyling", "Lashes", "Dupatta setting", "Final Touches"]
     },
     {
       id: "signature-bride", category: "bridal", name: "Signature Bride",
-      price: 55000, duration: "Full session", featured: true,
+      price: 35000, duration: "Full session", featured: true,
       image: { file: "signature-bride-red-lehenga-bridal-makeup", alt: "Bride in a red embroidered lehenga with gold jewellery and bridal makeup" },
       summary: "Our complete look for the main event, planned with you.",
       includes: ["Bridal makeup", "Bridal hairstyling", "Jewellery & dupatta setting", "Lashes", "Free trial session"]
