@@ -109,7 +109,7 @@ window.ALLURE_CONTENT = {
     {
       id: "signature-transformation", category: "everyday", name: "Signature Transformation",
       price: 12000, duration: "3½ hours",
-      image: { file: "signature-transformation-relaxing-facial-massage", alt: "Woman enjoying a relaxing facial massage" },
+      image: { file: "pamper-day-relaxing-facial-massage", alt: "Woman enjoying a relaxing facial massage" },
       summary: "An unhurried afternoon of complete care.",
       includes: ["Glow facial", "Manicure & pedicure", "Hair protein treatment", "Threading"]
     },
