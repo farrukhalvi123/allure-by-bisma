@@ -30,7 +30,7 @@ window.ALLURE_CONTENT = {
       items: [
         { name: "Haircut & blow-dry",          price: 2000 },
         { name: "Blow-dry / curls / waves",    price: 1500 },
-        { name: "Global colour",               price: 5000(AtL) },
+        { name: "Global colour", price: 5000 },
         { name: "Highlights / balayage",       price: 15000 },
         { name: "Keratin / protein treatment", price: 15000 },
         { name: "Party Hairdo",                price: 2500 }

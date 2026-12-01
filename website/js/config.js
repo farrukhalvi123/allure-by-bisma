@@ -14,13 +14,13 @@ window.ALLURE_CONFIG = {
   whatsappNumber: "923185198591",
 
   phoneDisplay: "+92 318 5198591",
-  email: "",                                           // TODO: optional, e.g. "hello@allurebybisma.com"
+  email: "arfayousafzai040@gmail.com",                                           // TODO: optional, e.g. "hello@allurebybisma.com"
   address: "Salon address, Street, City",              // TODO
   mapEmbedUrl: "",                                     // TODO: optional Google Maps "Embed a map" src URL
   mapLinkUrl: "",                                      // TODO: optional Google Maps share link
 
   instagram: "",                                       // TODO: full URL, e.g. "https://instagram.com/allurebybisma"
-  facebook: "",                                        // TODO: full URL
+  facebook: "https://www.facebook.com/profile.php?id=61597271631566",                                        // TODO: full URL
   tiktok: "",                                          // TODO: full URL (optional)
 
   currency: "Rs.",                                     // shown before every price
