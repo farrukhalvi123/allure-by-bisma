@@ -11,7 +11,7 @@ window.ALLURE_CONFIG = {
 
   /* WhatsApp number in international format, digits only — no +, spaces or leading 0.
      Example for a Pakistani mobile 0300 1234567  ->  "923001234567" */
-  whatsappNumber: "923185198591",
+  whatsappNumber: "923450930955",
 
   phoneDisplay: "+92 345 0930955",
   email: "arfayousafzai040@gmail.com",                                           // TODO: optional, e.g. "hello@allurebybisma.com"
