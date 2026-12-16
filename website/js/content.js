@@ -55,7 +55,7 @@ window.ALLURE_CONTENT = {
       items: [
         { name: "Bridal makeup & hairstyling", price: 35000 },
          { name: "Hair Protien ",        price: 10000 },
-         { name: "One-tone Die",      price: 10000 },
+         { name: "One-tone Dye",      price: 10000 },
         { name: "Bridesmaid / family makeup",  price: 8000 },
         { name: "Brow shaping & tint", price: 1500 }
       ]

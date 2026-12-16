@@ -13,13 +13,13 @@ window.ALLURE_CONFIG = {
      Example for a Pakistani mobile 0300 1234567  ->  "923001234567" */
   whatsappNumber: "923185198591",
 
-  phoneDisplay: "+92 318 5198591",
+  phoneDisplay: "+92 345 0930955",
   email: "arfayousafzai040@gmail.com",                                           // TODO: optional, e.g. "hello@allurebybisma.com"
-  address: "Salon address, Street, City",              // TODO
+  address: "Wah Cantt, Punjab, Pakistan",              // TODO
   mapEmbedUrl: "",                                     // TODO: optional Google Maps "Embed a map" src URL
   mapLinkUrl: "",                                      // TODO: optional Google Maps share link
 
-  instagram: "",                                       // TODO: full URL, e.g. "https://instagram.com/allurebybisma"
+  instagram: "https://www.instagram.com/allurebybisma",                                       // TODO: full URL, e.g. "https://instagram.com/allurebybisma"
   facebook: "https://www.facebook.com/profile.php?id=61597271631566",                                        // TODO: full URL
   tiktok: "",                                          // TODO: full URL (optional)
 
