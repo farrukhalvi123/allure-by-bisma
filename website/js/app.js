@@ -77,9 +77,11 @@
   function renderGallery(items) {
     $("#gallery").innerHTML = items.map(function (g) {
       var has = !!g.src;
+      var alt = g.alt || g.caption;
+      var imagePosition = g.objectPosition ? ' style="object-position:' + esc(g.objectPosition) + '"' : "";
       return '<figure class="tile reveal ' + (has ? "has-photo" : "placeholder") + '" style="margin:0"' +
-        (has ? ' tabindex="0" role="button" aria-label="View ' + esc(g.caption) + '" data-src="' + esc(g.src) + '" data-caption="' + esc(g.caption) + '"' : "") + '>' +
-        (has ? '<img src="' + esc(g.src) + '" alt="' + esc(g.caption) + '" loading="lazy">' : "") +
+        (has ? ' tabindex="0" role="button" aria-label="View ' + esc(g.caption) + '" data-src="' + esc(g.src) + '" data-caption="' + esc(g.caption) + '" data-alt="' + esc(alt) + '"' : "") + '>' +
+        (has ? '<img src="' + esc(g.src) + '" alt="' + esc(alt) + '"' + imagePosition + ' loading="lazy" decoding="async">' : "") +
         '<figcaption><span class="cat">' + esc(g.category) + '</span><span class="cap">' + esc(g.caption) + '</span>' +
         (has ? "" : '<span class="soon">Photo coming soon</span>') + '</figcaption></figure>';
     }).join("");
@@ -107,56 +109,132 @@
 
   function renderContact() {
     $$("[data-config]").forEach(function (el) { el.textContent = config[el.getAttribute("data-config")] || ""; });
-    $("#hours").innerHTML = config.hours.map(function (h) {
-      return "<div><dt>" + esc(h.days) + "</dt><dd>" + esc(h.time) + "</dd></div>";
-    }).join("");
 
     var phone = $("#phoneLink");
     phone.textContent = config.phoneDisplay;
     phone.href = "tel:" + String(config.phoneDisplay).replace(/[^\d+]/g, "");
     if (config.email) { $("#emailWrap").hidden = false; $("#emailLink").textContent = config.email; $("#emailLink").href = "mailto:" + config.email; }
-    if (config.mapLinkUrl) { $("#mapLink").hidden = false; $("#mapLink").href = config.mapLinkUrl; }
-    if (config.mapEmbedUrl) {
-      var wrap = $("#mapWrap");
-      wrap.hidden = false;
-      wrap.innerHTML = '<iframe src="' + esc(config.mapEmbedUrl) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to the studio"></iframe>';
-    }
 
     var socials = [["whatsapp", api.whatsappUrl("Hello " + config.name + "!"), "WhatsApp"],
                    ["instagram", config.instagram, "Instagram"], ["facebook", config.facebook, "Facebook"], ["tiktok", config.tiktok, "TikTok"]];
     $("#socials").innerHTML = socials.filter(function (s) { return s[1]; }).map(function (s) {
-      return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener" aria-label="' + s[2] + '">' + icon(s[0]) + "</a>";
+      return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener noreferrer" aria-label="' + s[2] + '" title="' + s[2] + '">' + icon(s[0]) + "</a>";
     }).join("");
 
     var hello = api.whatsappUrl("Hello " + config.name + "! I have a question.");
     $("#waFloat").href = hello;
     $("#chatLink").href = hello;
     $("#year").textContent = new Date().getFullYear();
+
+    var maps = [];
+    var locationCards = (config.locations || []).map(function (location) {
+      var query = [config.name, location.name, location.address].filter(Boolean).join(", ");
+      var mapUrl = location.mapUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+      var hours = (location.hours || []).map(function (h) {
+        return "<div><dt>" + esc(h.days) + "</dt><dd>" + esc(h.time) + "</dd></div>";
+      }).join("");
+      if (location.mapEmbedUrl) {
+        maps.push('<iframe src="' + esc(location.mapEmbedUrl) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map showing ' + esc(location.name) + '"></iframe>');
+      }
+      return '<article class="contact-card location-card reveal">' +
+        '<svg class="contact-icon" aria-hidden="true"><use href="#i-pin"/></svg>' +
+        '<h3>' + esc(location.name) + '</h3><p>' + esc(location.address) + '</p>' +
+        (hours ? '<h4>Opening hours</h4><dl class="hours">' + hours + '</dl>' : "") +
+        '<a class="text-link" href="' + esc(mapUrl) + '" target="_blank" rel="noopener noreferrer">Search on Google Maps</a></article>';
+    }).join("");
+    $("#contactGrid").insertAdjacentHTML("afterbegin", locationCards);
+    if (maps.length) {
+      var mapsGrid = $("#mapsGrid");
+      mapsGrid.innerHTML = maps.join("");
+      mapsGrid.hidden = false;
+    }
+
     if (!config.whatsappNumber) console.warn("[Allure] whatsappNumber is empty in js/config.js — WhatsApp will ask visitors which chat to use.");
   }
 
   /* Search engines: describe the business (filled from config.js) */
   function addStructuredData(content) {
-    function abs(path) { return new URL(path, location.href).href; }
-    var data = {
-      "@context": "https://schema.org", "@type": "BeautySalon",
-      name: config.name, description: config.tagline, url: location.origin + location.pathname,
-      image: [abs("assets/img/og-image.jpg")].concat(content.packages.filter(function (p) { return p.image; })
-        .map(function (p) { return abs(PHOTO_DIR + p.image.file + "-1200.webp"); })),
-      telephone: config.phoneDisplay, address: config.address, priceRange: config.currency,
-      openingHours: config.hours.map(function (h) { return h.days + " " + h.time; }),
-      sameAs: [config.instagram, config.facebook, config.tiktok].filter(Boolean),
-      hasOfferCatalog: {
-        "@type": "OfferCatalog", name: "Beauty packages",
-        itemListElement: content.packages.map(function (p) {
-          var offer = { "@type": "Offer", name: p.name, description: p.summary,
-                        itemOffered: { "@type": "Service", name: p.name + " package", description: p.includes.join(", ") } };
-          if (p.price !== null && p.price !== undefined) { offer.price = p.price; offer.priceCurrency = config.currencyCode || "PKR"; }
-          if (p.image) offer.image = abs(PHOTO_DIR + p.image.file + "-1200.webp");
-          return offer;
-        })
+    var siteUrl = new URL(config.siteUrl || location.href, location.href).href;
+    if (siteUrl.charAt(siteUrl.length - 1) !== "/") siteUrl += "/";
+    function abs(path) { return new URL(path, siteUrl).href; }
+    var sameAs = [config.instagram, config.facebook, config.tiktok].filter(Boolean);
+    var organizationId = siteUrl + "#organization";
+    var graph = [
+      {
+        "@type": "WebSite",
+        "@id": siteUrl + "#website",
+        url: siteUrl,
+        name: config.name,
+        publisher: { "@id": organizationId }
+      },
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: config.name,
+        url: siteUrl,
+        logo: abs("assets/img/emblem-560.png"),
+        sameAs: sameAs,
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: String(config.phoneDisplay || "").replace(/\s/g, ""),
+          contactType: "customer service",
+          url: "https://wa.me/" + String(config.whatsappNumber || "").replace(/\D/g, "")
+        }
       }
-    };
+    ];
+    (config.locations || []).forEach(function (location) {
+      var business = {
+        "@type": "BeautySalon",
+        "@id": siteUrl + "#location-" + encodeURIComponent(location.id),
+        name: config.name + " — " + location.name,
+        description: config.description + " Serving " + location.address + ".",
+        url: siteUrl,
+        branchOf: { "@id": organizationId },
+        image: abs("assets/img/og-image.jpg"),
+        telephone: String(config.phoneDisplay || "").replace(/\s/g, ""),
+        sameAs: sameAs,
+        hasMap: location.mapUrl || "https://www.google.com/maps/search/?api=1&query=" +
+          encodeURIComponent([config.name, location.name, location.address].filter(Boolean).join(", ")),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: location.addressLocality,
+          addressRegion: location.addressRegion,
+          addressCountry: location.addressCountry
+        },
+        knowsAbout: content.services.map(function (service) { return service.title; }),
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Salon services",
+          itemListElement: content.services.map(function (service) {
+            return {
+              "@type": "OfferCatalog",
+              name: service.title,
+              itemListElement: service.items.map(function (item) {
+                return { "@type": "Offer", itemOffered: { "@type": "Service", name: item.name } };
+              })
+            };
+          })
+        }
+      };
+      if (location.streetAddress) business.address.streetAddress = location.streetAddress;
+      if (location.postalCode) business.address.postalCode = location.postalCode;
+      if (typeof location.latitude === "number" && typeof location.longitude === "number") {
+        business.geo = { "@type": "GeoCoordinates", latitude: location.latitude, longitude: location.longitude };
+      }
+      var openingHours = (location.hours || []).filter(function (hours) {
+        return hours.schemaDays && hours.opens && hours.closes;
+      }).map(function (hours) {
+        return {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: hours.schemaDays.map(function (day) { return "https://schema.org/" + day; }),
+          opens: hours.opens,
+          closes: hours.closes
+        };
+      });
+      if (openingHours.length) business.openingHoursSpecification = openingHours;
+      graph.push(business);
+    });
+    var data = { "@context": "https://schema.org", "@graph": graph };
     var s = document.createElement("script");
     s.type = "application/ld+json";
     s.textContent = JSON.stringify(data);
@@ -350,7 +428,7 @@
   var lightbox = $("#lightbox");
   function openPhoto(tile) {
     $("img", lightbox).src = tile.getAttribute("data-src");
-    $("img", lightbox).alt = tile.getAttribute("data-caption");
+    $("img", lightbox).alt = tile.getAttribute("data-alt") || tile.getAttribute("data-caption");
     $(".lightbox-caption", lightbox).textContent = tile.getAttribute("data-caption");
     lightbox.showModal();
   }

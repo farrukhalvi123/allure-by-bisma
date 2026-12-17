@@ -147,20 +147,51 @@ window.ALLURE_CONTENT = {
      Put photos in assets/gallery/ and set "src", e.g. "assets/gallery/bride-01.jpg".
      Tiles with an empty src show an elegant placeholder until a photo is added. */
   gallery: [
-    { src: "", category: "Bridal", caption: "Bridal look" },
-    { src: "", category: "Makeup", caption: "Party glam" },
-    { src: "", category: "Hair",   caption: "Soft waves" },
-    { src: "", category: "Bridal", caption: "Engagement look" },
-    { src: "", category: "Nails",  caption: "Nail art" },
-    { src: "", category: "Hair",   caption: "Balayage" }
+    {
+      src: "assets/gallery/bridal-makeup-golden-glam.jpg",
+      category: "Bridal",
+      caption: "Golden bridal glam",
+      alt: "Bride wearing gold eye makeup and softly curled hair with traditional jewelry",
+      objectPosition: "center 18%"
+    },
+    {
+      src: "assets/gallery/bridal-hair-soft-curls.jpg",
+      category: "Hair",
+      caption: "Soft cascading curls",
+      alt: "Long, loose curls styled for an event, photographed from behind"
+    },
+    {
+      src: "assets/gallery/bridal-hair-jewelled-updo.jpg",
+      category: "Hair",
+      caption: "Jeweled bridal updo",
+      alt: "Bridal updo adorned with a jeweled hair accessory"
+    },
+    {
+      src: "assets/gallery/silver-bridal-look.jpg",
+      category: "Bridal",
+      caption: "Silver bridal look",
+      alt: "Bride in an embroidered silver-lilac outfit with traditional jewelry and bridal makeup"
+    },
+    {
+      src: "assets/gallery/balayage-highlights.jpg",
+      category: "Hair",
+      caption: "Balayage highlights",
+      alt: "Long, smooth brown hair with lighter balayage highlights, viewed from behind"
+    },
+    {
+      src: "assets/gallery/soft-glam-eye-makeup.jpg",
+      category: "Makeup",
+      caption: "Soft glam eye makeup",
+      alt: "Close-up of softly blended eye makeup, defined lashes and brows"
+    }
   ],
 
   /* ---- About ---- TODO: replace with Bisma's own words */
   about: {
     heading: "Meet Bisma",
     paragraphs: [
-      "Allure By Bisma is a beauty studio built around one simple idea: every woman should leave feeling like the most confident version of herself.",
-      "From a quick blow-dry to a full bridal look, each appointment starts with listening — to your style, your skin and the occasion — so the result feels like you, only more radiant."
+      "Allure By Bisma is a beauty salon in Wah Cantt, Punjab, offering bridal and party makeup, hairstyling, skin treatments and nail care.",
+      "From a quick blow-dry to a full bridal look, every appointment starts with listening to your style and the occasion, so your look feels personal and considered."
     ],
     highlights: [
       { title: "Personal consultations", text: "Every look is planned with you first." },

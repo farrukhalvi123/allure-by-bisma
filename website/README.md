@@ -20,14 +20,28 @@ website/
 
 1. **`js/config.js`**
    - Set `whatsappNumber` in international format with digits only, e.g. `923001234567`.
-   - Set `phoneDisplay`, `address`, `hours` and the social links.
-   - Optionally set `mapEmbedUrl`. In Google Maps choose Share, then "Embed a map", and copy the `src` URL.
+   - Set `phoneDisplay` and the social profile URLs.
+   - Add each branch to `locations`. Include its full address, hours, Google Maps share URL, embed URL and exact latitude/longitude when available. Until an exact pin is provided, the site uses a Google Maps search for the business and area; this is not a verified pin.
 2. **`js/content.js`**: replace the sample prices. Use `price: null` to show "On consultation".
 3. **Portfolio**: copy photos into `assets/gallery/`, then set each item's `src`, e.g. `"assets/gallery/bride-01.jpg"`.
    - Portrait photos (4:5) look best.
    - Keep each photo under about 400 KB.
    - Tiles with no photo show a placeholder.
 4. **About**: rewrite the paragraphs and highlights in Bisma's own words.
+
+## Search visibility
+
+The homepage targets people looking for a **beauty salon in Wah Cantt** and related services. The priority phrases are:
+
+- beauty salon / makeup artist in Wah Cantt
+- bridal makeup and bridal hairstyling in Wah Cantt
+- party makeup, hair styling, facials and nail care in Wah Cantt
+
+These are worked naturally into the page title, description, visible copy and local-business structured data. Do not add a `meta keywords` tag or repeat phrases unnaturally. The current one-page site can target its primary location; if the business opens in other towns, create a useful, distinct page for each branch rather than making several locations compete on one generic page.
+
+The canonical URL and sitemap use `https://allurebybisma.com/`. After publishing, verify that this is the preferred HTTPS domain, then add the site to Google Search Console and submit `/sitemap.xml`. Keep the business name, address and phone consistent with the Google Business Profile; complete that profile with the exact map pin, hours, services, original work photos and a review-request process. Never publish guessed coordinates or fabricated reviews.
+
+Use original, accurately described salon photos in the portfolio as they become available. Add a specific, descriptive alt text for each real image and keep image file sizes optimized. Keep the service names and location information accurate; SEO markup does not replace helpful content or a verified Google Business Profile.
 
 ## Service and package photos
 
