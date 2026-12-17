@@ -161,10 +161,10 @@ window.ALLURE_CONTENT = {
       alt: "Long, loose curls styled for an event, photographed from behind"
     },
     {
-      src: "assets/gallery/bridal-hair-jewelled-updo.jpg",
-      category: "Hair",
-      caption: "Jeweled bridal updo",
-      alt: "Bridal updo adorned with a jeweled hair accessory"
+      src: "assets/gallery/henna-nail-art.png",
+      category: "Nails & Henna",
+      caption: "Henna & nail art",
+      alt: "Hands decorated with detailed henna patterns and turquoise nail polish"
     },
     {
       src: "assets/gallery/silver-bridal-look.jpg",
